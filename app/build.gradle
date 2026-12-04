@@ -1,0 +1,43 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.alzu.assistanthub"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.alzu.assistanthub"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            // Same key every build, so new versions install over old ones.
+            storeFile file("hub-release.jks")
+            storePassword "assistanthub"
+            keyAlias "hub"
+            keyPassword "assistanthub"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
